@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#161718"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+<title>Истребитель над лесом · Монтажная</title>
+</head>
+<body>
+<header class="bar"><div class="brand"><img src="/favicon.svg" width="32" height="32" alt="">Монтажная</div><span class="local"><i></i> Локальный проект</span></header>
+<main>
+<div class="project"><div><h1>Истребитель над лесом</h1><div class="meta"><span>Аниматик Blender</span><b>·</b><span>24 кадра/с</span><b>·</b><span id="shotTotal"></span></div></div><label class="revision"><i data-icon="layers"></i><select id="version" aria-label="Версия рендера"></select></label></div>
+<div class="layout">
+<section class="monitor panel"><div class="panelhead"><h2><i data-icon="monitor"></i> Просмотр</h2><div class="tabs" aria-label="Источник видео"><button id="renderMode" aria-pressed="true"><i data-icon="cube"></i>3D-рендер</button><button id="camera" disabled>Камера в Blender ↗</button></div></div>
+<div id="screen" class="screen"><video id="video" playsinline preload="auto" muted aria-label="Видео текущего плана"></video><div class="guide" aria-hidden="true"></div><div id="pairLabels" hidden><span>Оригинал</span><span>Blender</span></div><div class="burn"><span id="burnMode">3D</span><span id="burnShot">ПЛАН 01</span></div><button id="gridToggle" aria-pressed="false" title="Координатная сетка 8 × 6">Сетка</button><button class="expand icon" id="full" aria-label="Полный экран" title="Полный экран"><i data-icon="expand"></i></button></div>
+<div class="transport"><div class="timeline"><input id="scrub" type="range" min="0" max="143" value="0" aria-label="Позиция в кадрах"><div id="pins"></div><div id="cutBand" aria-hidden="true"></div></div><div class="controlrow"><button id="play" class="play icon" title="Воспроизвести (пробел)" aria-label="Воспроизвести"><i data-icon="play"></i></button><button id="prev" class="icon" title="Предыдущий кадр (←)" aria-label="Предыдущий кадр"><i data-icon="prev"></i></button><button id="next" class="icon" title="Следующий кадр (→)" aria-label="Следующий кадр"><i data-icon="next"></i></button><div class="clock"><input id="tc" value="00:00:00" aria-label="Таймкод в формате минуты:секунды:кадры" title="Минуты:секунды:кадры, Enter для перехода" maxlength="8"><span id="endTime"></span></div><span class="frame" id="frame"></span></div></div>
+<div class="cutbar" role="group" aria-label="Вырезать фрагмент">
+<button id="markIn" title="Начало на текущем кадре (I)">Начало <output id="inTime"></output></button>
+<button id="markOut" title="Конец на текущем кадре (O)">Конец <output id="outTime"></output></button>
+<button id="clipPlay">Смотреть отрезок</button>
+<button id="cut">Вырезать MP4</button>
+<a id="clipFile" hidden download>Скачать MP4</a>
+<span id="clipStatus" role="status"></span></div>
+</section>
+<aside class="panel inspector"><div class="panelhead"><h2><i data-icon="note"></i> Правки</h2><span class="count" id="noteCount">0</span></div>
+<form id="composer"><div class="notehead"><h3>Новая правка</h3><span class="timechip"><i data-icon="pin"></i><span id="stamp">00:00:00</span></span></div><label class="visuallyhidden" for="noteText">Текст правки</label><textarea id="noteText" maxlength="2000" placeholder="Что изменить в этом кадре?"></textarea><div class="formrow"><label class="kind"><select id="category" aria-label="Категория правки"><option>Камера</option><option>Движение</option><option>Монтаж</option><option>Другое</option></select></label><button id="add" type="submit" class="add" disabled><i data-icon="plus"></i>В список</button></div></form>
+<div class="listhead"><h3>Список правок</h3><span id="draftCount"></span></div><div class="notes" id="notes"></div><div class="savearea"><button id="save" disabled><i data-icon="save"></i><span>Сохранить пакет</span></button><div id="message" role="status" aria-live="polite"></div></div></aside>
+<section class="panel storyboard"><div class="panelhead"><h2><i data-icon="strip"></i> Раскадровка</h2><div class="browse"><span id="shotPosition"></span><button id="backShot" class="icon" aria-label="Предыдущий план"><i data-icon="back"></i></button><button id="forwardShot" class="icon" aria-label="Следующий план"><i data-icon="forward"></i></button></div></div><div id="strip" class="strip"></div></section>
+</div></main><script src="/app.js" defer></script></body></html>
